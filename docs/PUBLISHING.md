@@ -47,11 +47,11 @@ Publishing to npm alone drifts from the other channels: `git push --follow-tags`
    `CODE
    brew install mcp-publisher
    mcp-publisher logout
-   mcp-publisher login github --token "$(gh auth token)"
+   mcp-publisher login github
    mcp-publisher publish
    `
 
-Run the registry login immediately before publishing: its JWT expires after roughly an hour. Log in with a GitHub token rather than the device flow so the `A1-x-Tech` namespace is visible to the registry.
+Run the registry login immediately before publishing: its JWT expires after roughly an hour. `mcp-publisher login github` reads the token from `MCP_GITHUB_TOKEN`: a classic PAT (`ghp_…`) with only `read:org` from an Owner of `A1-x-Tech`. Since 2026-12-06 the registry rejects `gh auth token` (`gho_…`), and the device flow does not see the organization.
 
 ## What the registry checks
 
