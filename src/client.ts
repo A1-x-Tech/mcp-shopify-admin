@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import type {
   ApiResponse,
   ConnectionPage,
@@ -435,8 +437,9 @@ const LOCATIONS_QUERY = `query ($first: Int!) {
   }
 }`;
 
-const INVENTORY_SET_MUTATION = `mutation ($input: InventorySetQuantitiesInput!) {
-  inventorySetQuantities(input: $input) {
+// Since 2026-04 Shopify refuses this mutation at runtime without @idempotent; the schema does not show it.
+const INVENTORY_SET_MUTATION = `mutation ($input: InventorySetQuantitiesInput!, $idempotencyKey: String!) {
+  inventorySetQuantities(input: $input) @idempotent(key: $idempotencyKey) {
     inventoryAdjustmentGroup {
       reason
       changes { name delta quantityAfterChange item { id } location { id } }
@@ -1083,12 +1086,11 @@ export class ShopifyAdminClient {
           // An EXPLICIT null is what opts out of the compare-and-set check,
           // and opting out is this tool's whole contract: "set to N" whatever
           // is there now. Omitting the key entirely is not the same thing —
-          // the API then demands a compareQuantity and refuses the write. The
-          // older way to say this, `ignoreCompareQuantity: true` on the input,
-          // is deprecated and disappears in API version 2026-04.
+          // the API then refuses the write.
           changeFromQuantity: null,
         })),
       },
+      idempotencyKey: randomUUID(),
     });
   }
 

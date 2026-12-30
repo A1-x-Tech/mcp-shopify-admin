@@ -8,13 +8,13 @@
     "url": "https://github.com/A1-x-Tech/mcp-shopify-admin",
     "source": "github"
   },
-  "version": "1.2.2",
+  "version": "1.3.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "mcp-shopify-admin",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "transport": {
         "type": "stdio"
       },
@@ -45,7 +45,7 @@
           "name": "SHOPIFY_API_VERSION",
           "description": "Admin API version: a quarterly YYYY-MM release or unstable.",
           "isRequired": false,
-          "default": "2026-01"
+          "default": "2026-10"
         },
         {
           "name": "SHOPIFY_API_BASE",

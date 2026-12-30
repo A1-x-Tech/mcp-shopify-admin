@@ -81,7 +81,7 @@ Customer records are read-only in dedicated tools; writes require `graphql_reque
 
 ### `set_inventory` — write
 
-`quantities: [{inventoryItemId, locationId, quantity}]`, up to 250 entries, plus `reason?` from Shopify's closed vocabulary (default: `correction`). Calls `inventorySetQuantities` with `name: "available"` and no compare field at all — omitting the optional `changeFromQuantity` is what makes the write unconditional, so it sets the **absolute** available quantity — “become N,” not “change by N.” `inventoryItemId` comes from `get_product` and is not a variant id. Scope: `write_inventory`.
+`quantities: [{inventoryItemId, locationId, quantity}]`, up to 250 entries, plus `reason?` from Shopify's closed vocabulary (default: `correction`). Calls `inventorySetQuantities` with `name: "available"` and an explicit `changeFromQuantity: null`, which opts out of the compare-and-swap check and makes the write unconditional, so it sets the **absolute** available quantity — “become N,” not “change by N.” The server adds the `@idempotent` directive Shopify requires, with a new key per call. `inventoryItemId` comes from `get_product` and is not a variant id. Scope: `write_inventory`.
 
 ## Discounts
 
@@ -101,4 +101,4 @@ Scopes: `read_discounts` / `write_discounts`.
 
 `query` (a GraphQL document), `variables?`, and `operationName?`. Sends an arbitrary Admin API document for metafields, media, collections, webhooks, segments, bulk operations, and anything else without a dedicated tool. The server supplies the store, token, and API version. `operationName` is required when the document contains more than one operation.
 
-It is marked destructive because the document may be a mutation. Mutations are never replayed after 5xx or network errors; `THROTTLED` is retried. Operation kind is detected by parsing the document rather than looking only at its first word, so fragments before a mutation are handled safely; an unparseable document is treated as a mutation. `userErrors` are returned unchanged and must be checked by the caller. Shopify rejects queries costing more than 1,000 points.
+It is marked destructive because the document may be a mutation. Mutations are never replayed after 5xx or network errors; `THROTTLED` is retried. Operation kind is detected by parsing the document rather than looking only at its first word, so fragments before a mutation are handled safely; an unparseable document is treated as a mutation. `userErrors` are returned unchanged and must be checked by the caller. Shopify rejects queries costing more than 1,000 points. Inventory mutations and `refundCreate` need an `@idempotent(key: "<UUID>")` directive on the mutation field; the server does not add it to raw documents.

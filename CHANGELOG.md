@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-12-30
+
+### Changed
+
+- The default Admin API version is now `2026-10`. Shopify retires `2026-01` on 2027-01-16. This also
+  applies to documents sent through `graphql_request`; set `SHOPIFY_API_VERSION` to stay on another
+  version.
+
+### Fixed
+
+- `set_inventory` sends the `@idempotent` key that Shopify requires in newer API versions. Without it
+  the tool would have stopped working once `2026-01` was retired.
+
 ## [1.2.2] — 2026-11-01
 
 ### Fixed
@@ -135,7 +148,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Anonymous usage telemetry with the `ASKADS_TELEMETRY=0` opt-out shared across
   the Ask Ads server line.
 
-[Unreleased]: https://github.com/A1-x-Tech/mcp-shopify-admin/compare/v1.2.2...HEAD
+[Unreleased]: https://github.com/A1-x-Tech/mcp-shopify-admin/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/A1-x-Tech/mcp-shopify-admin/compare/v1.2.2...v1.3.0
 [1.2.2]: https://github.com/A1-x-Tech/mcp-shopify-admin/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/A1-x-Tech/mcp-shopify-admin/releases/tag/v1.2.1
 [1.2.0]: https://github.com/A1-x-Tech/mcp-shopify-admin/releases/tag/v1.2.0

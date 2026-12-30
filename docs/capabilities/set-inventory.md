@@ -25,7 +25,7 @@ The result of setting the quantities and the GraphQL cost state.
 
 ## What changes in Shopify
 
-The available quantity is set absolutely through `inventorySetQuantities`. A repeat with the same numbers leaves the same state, but there is no automatic rollback.
+The available quantity is set absolutely through `inventorySetQuantities`. The server adds the required `@idempotent` key, a new one for each call. A repeat with the same numbers leaves the same state, but there is no automatic rollback.
 
 ## Example request
 

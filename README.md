@@ -275,7 +275,7 @@ Treat the access token and the client secret as passwords and never commit them 
 | `SHOPIFY_CLIENT_ID` | Yes** | Client ID of a Dev Dashboard app. Together with the secret, the server mints its own 24-hour access token and keeps it fresh. |
 | `SHOPIFY_CLIENT_SECRET` | Yes** | Client secret of that app. Sent only to the store's `/admin/oauth/access_token`; the minted token stays in memory. |
 | `SHOPIFY_ACCESS_TOKEN` | Yes** | Legacy alternative: a ready-to-use Admin API access token from a pre-2026 custom app. The server sends it in `X-Shopify-Access-Token` and never refreshes it; it wins if the client pair is set too. |
-| `SHOPIFY_API_VERSION` | No | Quarterly `YYYY-MM` release or `unstable`; default: `2026-01`. |
+| `SHOPIFY_API_VERSION` | No | Quarterly `YYYY-MM` release or `unstable`; default: `2026-10`. |
 | `SHOPIFY_API_BASE` | No | Full `http`/`https` GraphQL endpoint override, useful for a local mock. |
 | `SHOPIFY_TIMEOUT_MS` | No | Per-request timeout; default: `30000` ms. |
 | `SHOPIFY_MAX_RETRIES` | No | Retries for `THROTTLED`/429 and for 5xx/network errors on reads; default: `4`. |
@@ -299,7 +299,7 @@ Treat the access token and the client secret as passwords and never commit them 
 - [All tools and parameters](./docs/TOOLS.md)
 - [Development guide](./docs/DEVELOPMENT.md)
 - [Publishing guide](./docs/PUBLISHING.md)
-- [Shopify Admin GraphQL API](https://shopify.dev/docs/api/admin-graphql/2026-01)
+- [Shopify Admin GraphQL API](https://shopify.dev/docs/api/admin-graphql/2026-10)
 
 ## Support
 

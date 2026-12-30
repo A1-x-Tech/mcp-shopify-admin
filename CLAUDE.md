@@ -180,8 +180,10 @@ Before changing the tool registry, read [the MCP capability documentation contra
   six shapes that Shopify renames most often — `productCreate(product:)`, `productUpdate`,
   `productVariantsBulkUpdate(productId:, variants:)`,
   `discountCodeBasicCreate(basicCodeDiscount:)`, the `inventorySetQuantities` input and
-  `Order.fulfillments` as a plain list — were cross-checked against the 2026-01 reference and
-  match it. What is still missing is a run against a real store: before the first release, run
+  `Order.fulfillments` as a plain list — match the 2026-10 schema, as does every other document
+  (validated with graphql-js against `https://shopify.dev/admin-graphql-direct-proxy/<version>`,
+  which answers introspection without a token). Runtime-only rules, such as the mandatory
+  `@idempotent`, are not in the schema: read the release notes on every bump. What is still missing is a run against a real store: before the first release, run
   `npm run smoke` against a development store and walk one mutation of each shape (create_product
   → update_variant → set_inventory, create_basic_discount, cancel_order on a test order, a
   `graphql_request` mutation) — scopes, plan limits and real data are what a schema check cannot
