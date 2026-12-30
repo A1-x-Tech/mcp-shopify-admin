@@ -275,7 +275,7 @@ AI-клиент может запросить подтверждение пер�
 | `SHOPIFY_CLIENT_ID` | Да** | Client ID приложения из Dev Dashboard. Вместе с секретом сервер сам получает access token и обновляет его. |
 | `SHOPIFY_CLIENT_SECRET` | Да** | Client secret того же приложения. Отправляется только на `/admin/oauth/access_token` магазина; полученный токен остаётся в памяти. |
 | `SHOPIFY_ACCESS_TOKEN` | Да** | Устаревшая альтернатива: готовый Admin API access token приложения, созданного в админке до 2026-01-01. Сервер передаёт его в `X-Shopify-Access-Token` и не обновляет; если задан, имеет приоритет над парой client ID и client secret. |
-| `SHOPIFY_API_VERSION` | Нет | Квартальный релиз `YYYY-MM` или `unstable`; по умолчанию `2026-01`. |
+| `SHOPIFY_API_VERSION` | Нет | Квартальный релиз `YYYY-MM` или `unstable`; по умолчанию `2026-10`. |
 | `SHOPIFY_API_BASE` | Нет | Полный GraphQL-эндпоинт по `http`/`https`, полезен для локального mock-сервера. |
 | `SHOPIFY_TIMEOUT_MS` | Нет | Тайм-аут запроса; по умолчанию `30000` мс. |
 | `SHOPIFY_MAX_RETRIES` | Нет | Повторы для `THROTTLED`/429 и для 5xx/сетевых ошибок при чтении; по умолчанию `4`. |
@@ -299,7 +299,7 @@ AI-клиент может запросить подтверждение пер�
 - [Все инструменты и параметры](./docs/TOOLS.md)
 - [Документация по разработке](./docs/DEVELOPMENT.md)
 - [Документация по публикации](./docs/PUBLISHING.md)
-- [Shopify Admin GraphQL API](https://shopify.dev/docs/api/admin-graphql/2026-01)
+- [Shopify Admin GraphQL API](https://shopify.dev/docs/api/admin-graphql/2026-10)
 
 ## Поддержка
 

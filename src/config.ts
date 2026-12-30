@@ -5,7 +5,7 @@ import type { ShopifyAdminConfig } from "./types.js";
  * for 12 months; bump it with the dependency refresh, not ad-hoc — tool
  * queries are written against this version's schema.
  */
-export const DEFAULT_API_VERSION = "2026-01";
+export const DEFAULT_API_VERSION = "2026-10";
 
 /** Accepted shapes of SHOPIFY_API_VERSION: a quarterly release or `unstable`. */
 const API_VERSION_RE = /^\d{4}-(01|04|07|10)$/;
@@ -159,7 +159,7 @@ export function normalizeStoreDomain(raw: string): string {
  *   SHOPIFY_ACCESS_TOKEN           ready-made Admin API access token (legacy apps)
  *   SHOPIFY_CLIENT_ID              client id of a Dev Dashboard app
  *   SHOPIFY_CLIENT_SECRET          client secret of that app
- *   SHOPIFY_API_VERSION            YYYY-MM quarterly release or unstable (default 2026-01)
+ *   SHOPIFY_API_VERSION            YYYY-MM quarterly release or unstable (default 2026-10)
  *   SHOPIFY_TIMEOUT_MS             per-request timeout (default 30000)
  *   SHOPIFY_MAX_RETRIES            retries for THROTTLED (always) and 5xx/network on reads (default 4)
  *   SHOPIFY_TOKEN_LEEWAY_SECONDS   re-mint a token this early (default 300)
@@ -181,7 +181,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ShopifyAdminCo
   if (versionRaw && versionRaw !== "unstable" && !API_VERSION_RE.test(versionRaw)) {
     // Same rule: the accepted vocabulary, not the rejected value.
     die(
-      'SHOPIFY_API_VERSION должен быть квартальным релизом вида "2026-01" (месяцы 01/04/07/10) или "unstable".',
+      'SHOPIFY_API_VERSION должен быть квартальным релизом вида "2026-10" (месяцы 01/04/07/10) или "unstable".',
       "invalid_api_version",
     );
   }
@@ -200,7 +200,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ShopifyAdminCo
   if (apiBaseRaw) {
     const badApiBase =
       "SHOPIFY_API_BASE должен быть полным URL GraphQL-эндпоинта по схеме http или https, например " +
-      "https://my-store.myshopify.com/admin/api/2026-01/graphql.json.";
+      "https://my-store.myshopify.com/admin/api/2026-10/graphql.json.";
     let parsed: URL;
     try {
       parsed = new URL(apiBaseRaw);

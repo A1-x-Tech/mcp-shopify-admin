@@ -16,13 +16,13 @@ import {
 import type { ShopifyAdminConfig } from "./types.js";
 import { CredentialsError, MutationError, ShopifyAdminError, ValidationError } from "./types.js";
 
-const ENDPOINT = "https://my-store.myshopify.com/admin/api/2026-01/graphql.json";
+const ENDPOINT = "https://my-store.myshopify.com/admin/api/2026-10/graphql.json";
 
 function config(overrides: Partial<ShopifyAdminConfig> = {}): ShopifyAdminConfig {
   return {
     storeDomain: "my-store.myshopify.com",
     accessToken: "shpat_test",
-    apiVersion: "2026-01",
+    apiVersion: "2026-10",
     endpoint: ENDPOINT,
     // Fast retries so the backoff schedule does not slow the suite down.
     retryBaseMs: 1,
@@ -430,8 +430,8 @@ test("setInventoryQuantities sends only fields the input type actually has", asy
   // quantities}. Anything else fails the whole mutation.
   assert.deepEqual(Object.keys(input).sort(), ["name", "quantities", "reason"]);
   // The explicit null is load-bearing: it is what opts out of the
-  // compare-and-set check. Dropping the key makes the API demand a
-  // compareQuantity and refuse the write — verified against a live store.
+  // compare-and-set check. Dropping the key makes the API refuse the write —
+  // verified against a live store.
   assert.deepEqual(input.quantities, [
     {
       inventoryItemId: "gid://shopify/InventoryItem/11",
@@ -440,8 +440,20 @@ test("setInventoryQuantities sends only fields the input type actually has", asy
       changeFromQuantity: null,
     },
   ]);
-  // The deprecated way to say the same thing; it is removed in 2026-04.
-  assert.equal("ignoreCompareQuantity" in input, false);
+});
+
+test("setInventoryQuantities keeps one idempotency key across retries and takes a new one per call", async () => {
+  const recorded: Recorded[] = [];
+  const done = () => gqlOk({ inventorySetQuantities: { inventoryAdjustmentGroup: null, userErrors: [] } });
+  const client = new ShopifyAdminClient(config(), scriptedFetch([throttled(1, 1), done(), done()], recorded));
+  const params = { quantities: [{ inventoryItemId: "11", locationId: "22", quantity: 5 }] };
+  await client.setInventoryQuantities(params);
+  await client.setInventoryQuantities(params);
+  assert.match(recorded[0].body.query, /inventorySetQuantities\(input: \$input\) @idempotent\(key: \$idempotencyKey\)/);
+  const [first, retry, second] = recorded.map((r) => r.body.variables?.idempotencyKey);
+  assert.match(String(first), /^[0-9a-f-]{36}$/);
+  assert.equal(retry, first);
+  assert.notEqual(second, first);
 });
 
 test("createBasicDiscountCode targets every buyer through context, not customerSelection", async () => {
@@ -628,7 +640,7 @@ test("a degraded config reports the variable that actually broke, not the creden
   const client = new ShopifyAdminClient(
     // What index.ts hands over after catching a ConfigError: no endpoint, no
     // token, and the problem that caused it.
-    { apiVersion: "2026-01", configProblem: 'SHOPIFY_API_VERSION должен быть квартальным релизом.' },
+    { apiVersion: "2026-10", configProblem: 'SHOPIFY_API_VERSION должен быть квартальным релизом.' },
     scriptedFetch([], recorded),
   );
   await assert.rejects(client.getShop(), (err: unknown) => {
@@ -875,7 +887,7 @@ test("a failed mint is not cached — the next call tries again", async () => {
 test("neither a token nor client credentials is rejected before any fetch", async () => {
   const recorded: Recorded[] = [];
   const client = new ShopifyAdminClient(
-    { apiVersion: "2026-01", endpoint: ENDPOINT, storeDomain: "my-store.myshopify.com" },
+    { apiVersion: "2026-10", endpoint: ENDPOINT, storeDomain: "my-store.myshopify.com" },
     scriptedFetch([], recorded),
   );
   await assert.rejects(client.getShop(), (err: unknown) => {
@@ -891,7 +903,7 @@ test("neither a token nor client credentials is rejected before any fetch", asyn
 test("half the pair is not credentials — an id without a secret still refuses", async () => {
   const recorded: Recorded[] = [];
   const client = new ShopifyAdminClient(
-    { apiVersion: "2026-01", endpoint: ENDPOINT, clientId: "cid-only" },
+    { apiVersion: "2026-10", endpoint: ENDPOINT, clientId: "cid-only" },
     scriptedFetch([], recorded),
   );
   await assert.rejects(client.getShop(), CredentialsError);
